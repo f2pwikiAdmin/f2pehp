@@ -27,45 +27,9 @@
       = ", and "
       = link_to "tannerdino", "players/tannerdino"
       = " for their keen eye on bug fixes and suggestions."
-    %h3{:align => "center"} Please consider supporting this free service.
-    = content_tag(:div, nil, style: "text-align:center; margin: auto; width: 420px; margin-top: 0px; margin-bottom: 0px; color: none; background-color: transparent; border: none") do 
-      = "Money is literally our least important concern, as we wish only to serve the F2P OSRS community. However, hosting and server fees add up, so all donations are greatly appreciated."
-    %h3{:align => "center"} You will support:
-    &nbsp;
-    = "- consistent site improvements requiring countless, unpaid hours"
-    %br
-    &nbsp;
-    = "- hosting fees and server/database costs"
-    %br
-    &nbsp;
-    = "- new features and more comprehensive/interesting F2P data"
-    
-    %h3{:align => "center"} You will receive:
-    &nbsp;
-    -# Temporarily hide this line until data tracking is solved
-    -# = "- XP/EHP tracking if you are below 250 EHP"
-    %br
-    &nbsp;
-    = "- Your name on the F2P Supporters list and a special donator flair"
-    %br
-    &nbsp;
-    = "- Text on your F2P account's page or a custom name styling/flair: $5"
-    %br
-    %br
-    -# Temporarily hide PayPal button until we figure it out.
-    -# = content_tag(:div, nil, class: "container", style: "width: 100px;") do
-    -#   <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-    -#   <input type="hidden" name="cmd" value="_s-xclick" />
-    -#   <input type="hidden" name="hosted_button_id" value="84AASHE6BLF8E" />
-    -#   <input type="hidden" name="currency_code" value="USD" />
-    -#   <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynow_SM.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Buy Now" />
-    -#   </form>
-    = content_tag(:div, nil, class: "container", style: "text-align: center; width: 430px;") do 
-      = "please email your F2P account name, transaction ID, and your request to #{ENV["CONTACT_US_EMAIL"]}. If you are requesting a custom flair, please make sure it is 30x30 pixels or less."
-      %br
-      %br
-      = "Additionally, check out these shirts made by Pawz"
-      = link_to "here.", "https://teespring.com/f2p-wiki", target: "_blank", rel: "noopener noreferrer"
+    %h3{:align => "center"} Pawz's Shirts
+    = content_tag(:div, nil, style: "text-align:center; margin: auto; width: 420px;") do
+      = link_to "Check out Pawz's shirts.", "https://teespring.com/f2p-wiki", target: "_blank", rel: "noopener noreferrer"
 
   = content_tag(:div, nil, class: ["container", "left"], style: "margin-left: 10px; width: 240px;") do 
     = content_tag(:div, nil, style: "text-align:center; width:220px; padding: 5px; margin-bottom: 10px; margin-top: 0px; padding-bottom: 20px;") do 
@@ -82,3 +46,7 @@
         %span{:style => "font-style: normal; font-weight: bold;"} - Pawz
 
 = render :partial => "supporters"
+
+= content_tag(:div, nil, class: "container", style: "clear: both; text-align: center; width: 760px;") do
+  %h3 Donations
+  %p We are revamping our donations system as part of site-wide maintenance and changes. Thank you for your patience.

@@ -47,14 +47,22 @@ class Clan < ActiveRecord::Base
 
   def authenticate_pass(candidate)
     return false if candidate.nil? || candidate.empty?
-    return authenticate(candidate) if password_digest.present?
-    return false unless pass.present? && ActiveSupport::SecurityUtils.secure_compare(pass, Digest::MD5.hexdigest(candidate))
-    # Keep full-password verification when bcrypt would truncate a legacy password.
-    return self if candidate.bytesize > BCrypt::Engine::MAX_SECRET_BYTESIZE
 
-    self.password = candidate
-    update_column(:password_digest, password_digest)
-    self
+    self.class.transaction do
+      credentials = self.class.lock.find(id)
+      if credentials.password_digest.present?
+        credentials.authenticate(candidate) ? self : false
+      elsif credentials.pass.present? && ActiveSupport::SecurityUtils.secure_compare(credentials.pass, Digest::MD5.hexdigest(candidate))
+        # Keep full-password verification when bcrypt would truncate a legacy password.
+        if candidate.bytesize <= BCrypt::Engine::MAX_SECRET_BYTESIZE
+          credentials.password = candidate
+          credentials.update_column(:password_digest, credentials.password_digest)
+        end
+        self
+      else
+        false
+      end
+    end
   end
 
   def self.sanitize_name(str)

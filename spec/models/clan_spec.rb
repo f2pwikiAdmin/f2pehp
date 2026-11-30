@@ -19,6 +19,16 @@ RSpec.describe Clan, type: :model do
         expect(clan.authenticate_pass('oldpassword')).to be(false)
       end
 
+      it 'checks the current password after a reset even on a stale record' do
+        stale_clan = Clan.find(clan.id)
+        token = clan.issue_password_reset!
+        expect(clan.reset_password(token: token, password: 'replacement-password',
+          password_confirmation: 'replacement-password')).to be(true)
+
+        expect(stale_clan.authenticate_pass('mypassword')).to be(false)
+        expect(stale_clan.authenticate_pass('replacement-password')).to eq(stale_clan)
+      end
+
       [nil, ''].each do |candidate|
         it "rejects #{candidate.inspect}" do
           expect(clan.authenticate_pass(candidate)).to be(false)
@@ -48,6 +58,17 @@ RSpec.describe Clan, type: :model do
       it 'rejects a wrong password without upgrading' do
         expect(clan.authenticate_pass('wrong')).to be(false)
         expect(clan.reload.password_digest).to be_nil
+      end
+
+      it 'does not restore a legacy password from a stale record after a reset' do
+        stale_clan = Clan.find(clan.id)
+        token = clan.issue_password_reset!
+        expect(clan.reset_password(token: token, password: 'replacement-password',
+          password_confirmation: 'replacement-password')).to be(true)
+
+        expect(stale_clan.authenticate_pass('mypassword')).to be(false)
+        expect(clan.reload.authenticate_pass('replacement-password')).to eq(clan)
+        expect(clan.authenticate_pass('mypassword')).to be(false)
       end
 
       it 'preserves exact legacy verification for passwords exceeding bcrypt byte limits' do

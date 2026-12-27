@@ -95,6 +95,7 @@ class Hiscores
     'Lunar Chests' => 'p2p_minigame',
     'Mad Angel' => 'p2p_minigame',
     'Maggot King' => 'p2p_minigame',
+    'Mimic' => 'p2p_minigame',
     'Nex' => 'p2p_minigame',
     'Nightmare' => 'p2p_minigame',
     'Phosani\'s Nightmare' => 'p2p_minigame',

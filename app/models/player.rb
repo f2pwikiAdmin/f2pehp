@@ -61,7 +61,7 @@ class Player < ActiveRecord::Base
     'Deranged Archaeologist', 'Duke Sucellus', 'General Graardor',
     'Giant Mole', 'Grotesque Guardians', 'Hespori', 'Kalphite Queen',
     'King Black Dragon', 'Kraken', "Kree'Arra", "K'ril Tsutsaroth",
-    'Lunar Chests', 'Nex', 'Nightmare', "Phosani's Nightmare",
+    'Lunar Chests', 'Mimic', 'Nex', 'Nightmare', "Phosani's Nightmare",
     'Phantom Muspah', 'Sarachnis', 'Scorpia', 'Scurrius', 'Skotizo',
     'Sol Heredit', 'Spindel', 'Tempoross', 'The Gauntlet',
     'The Corrupted Gauntlet', 'The Leviathan', 'The Whisperer',

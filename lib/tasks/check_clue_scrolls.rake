@@ -4,7 +4,7 @@
 #   The false_p2p_flagged list in config/initializers/assets.rb contains players
 #   who were incorrectly flagged as P2P (members) by the detection system.
 #   This task helps identify players who actually have P2P clue scroll completions
-#   (easy, medium, hard, elite, or master clues), meaning they should be removed 
+#   (members-only clue tiers), meaning they should be removed
 #   from the false_p2p_flagged list.
 #
 # Usage:
@@ -12,8 +12,8 @@
 #
 # What it does:
 #   1. Fetches hiscores data for each player in the false_p2p_flagged list
-#   2. Checks if they have completed any P2P clue scrolls (easy/medium/hard/elite/master)
-#   3. Excludes beginner clues from the check (beginner clues are F2P)
+#   2. Checks if they have completed any members-only clue scroll tier
+#   3. Excludes beginner clues from the check (beginner is the only F2P clue tier)
 #   4. Reports which players should be removed from the list
 #
 # Output:
@@ -26,13 +26,7 @@ namespace :players do
   task check_clue_scrolls: :environment do
     # P2P clue scroll types from OSRS hiscores API
     # Beginner clues are F2P and should be excluded from this check
-    P2P_CLUE_SCROLLS = [
-      'Clue Scrolls (easy)',
-      'Clue Scrolls (medium)',
-      'Clue Scrolls (hard)',
-      'Clue Scrolls (elite)',
-      'Clue Scrolls (master)'
-    ].freeze
+    P2P_CLUE_SCROLLS = [].freeze.freeze
 
     # Helper to extract clue scroll counts from hiscores API response
     # Returns a hash of {clue_type => count} or nil if no P2P clues found

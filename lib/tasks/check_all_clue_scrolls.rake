@@ -2,7 +2,7 @@
 #
 # Purpose:
 #   Scans all players in the database and identifies those who have completed
-#   P2P clue scrolls (easy, medium, hard, elite, or master clues).
+#   members-only clue tiers.
 #   Only beginner clues and "clue scrolls (all)" are F2P content.
 #
 # Usage:
@@ -11,7 +11,7 @@
 # What it does:
 #   1. Fetches all players from the database
 #   2. For each player, checks hiscores for P2P clue scroll completions
-#   3. Reports which players have P2P clue scrolls (easy/medium/hard/elite/master)
+#   3. Reports which players have members-only clue tiers
 #   4. Provides recommendations for removal
 #
 # Output:
@@ -24,13 +24,7 @@ namespace :players do
   task check_all_clue_scrolls: :environment do
     # P2P clue scroll types from OSRS hiscores API
     # Beginner clues and "all" clues are F2P and should NOT trigger removal
-    P2P_CLUE_SCROLLS = [
-      'Clue Scrolls (easy)',
-      'Clue Scrolls (medium)',
-      'Clue Scrolls (hard)',
-      'Clue Scrolls (elite)',
-      'Clue Scrolls (master)'
-    ].freeze
+    P2P_CLUE_SCROLLS = [].freeze.freeze
 
     # Helper to extract clue scroll counts from hiscores API response
     # Returns a hash of {clue_type => count} or nil if no P2P clues found

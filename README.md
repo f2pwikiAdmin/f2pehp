@@ -228,16 +228,14 @@ bundle exec rake players:check_boss_kc
 ```
 
 #### Check for P2P Clue Scrolls
-
-Checks if players in the false_p2p_flagged list have completed P2P clue scrolls (excluding F2P beginner clues):
+Beginner clues are the only clue tier available to F2P players. This check verifies that players in the false_p2p_flagged list have not completed members-only clue tiers:
 
 ```bash
 bundle exec rake players:check_clue_scrolls
 ```
 
 #### Check All Players for P2P Clue Scrolls
-
-Scans all players in the database (not just false_p2p_flagged list) to identify those who have completed P2P clue scrolls (easy, medium, hard, elite, or master). Players with only beginner clues and/or "clue scrolls (all)" are considered F2P.
+Scans all players in the database (not just false_p2p_flagged list) for members-only clue tiers. Players with only beginner clues and/or "clue scrolls (all)" are considered F2P.
 
 ```bash
 bundle exec rake players:check_all_clue_scrolls

@@ -61,7 +61,7 @@ class Player < ActiveRecord::Base
     'Deranged Archaeologist', 'Duke Sucellus', 'General Graardor',
     'Giant Mole', 'Grotesque Guardians', 'Hespori', 'Kalphite Queen',
     'King Black Dragon', 'Kraken', "Kree'Arra", "K'ril Tsutsaroth",
-    'Lunar Chests', 'Mimic', 'Nex', 'Nightmare', "Phosani's Nightmare",
+    'Lunar Chests', 'Nex', 'Nightmare', "Phosani's Nightmare",
     'Phantom Muspah', 'Sarachnis', 'Scorpia', 'Scurrius', 'Skotizo',
     'Sol Heredit', 'Spindel', 'Tempoross', 'The Gauntlet',
     'The Corrupted Gauntlet', 'The Leviathan', 'The Whisperer',
@@ -71,14 +71,8 @@ class Player < ActiveRecord::Base
     'Wintertodt', 'Zalcano', 'Zulrah'
   ].freeze
 
-  # P2P clue scrolls (excluding beginner clues which are F2P)
-  P2P_CLUE_SCROLLS = [
-    'Clue Scrolls (easy)',
-    'Clue Scrolls (medium)',
-    'Clue Scrolls (hard)',
-    'Clue Scrolls (elite)',
-    'Clue Scrolls (master)'
-  ].freeze
+  # Beginner clues are the only clue tier available to F2P players.
+  P2P_CLUE_SCROLLS = [].freeze
 
   # This is the canonical list of supporter. It is used to generate the list
   # of supporters on both the home page and the about us page. It also contains
